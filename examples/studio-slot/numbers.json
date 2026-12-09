@@ -1,0 +1,41 @@
+{
+  "business": "Studio Slot (synthetic)",
+  "currency": "USD",
+  "unit": "room-hour",
+  "price": 28,
+  "variable": [
+    {
+      "label": "Cleaning supplies and card fees",
+      "cost": 4
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Space and utilities",
+      "cost": 1100
+    }
+  ],
+  "startup": [
+    {
+      "label": "Sound treatment",
+      "cost": 1800
+    }
+  ],
+  "days_per_month": 24,
+  "capacity_per_day": 8,
+  "plan_per_day": 4,
+  "ramp_per_day": [
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
+  ]
+}

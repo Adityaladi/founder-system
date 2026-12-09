@@ -1,0 +1,46 @@
+# Local project state and generated outputs
+/founder/
+/.founder-output/
+/build/
+/dist/
+/scratch/
+/private/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage*
+htmlcov/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Agent state and local tools
+/.agents/
+.codex/
+.serena/
+.claude/
+.vscode/
+.idea/
+.aws/
+
+# Secrets, raw evidence and archival inputs
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+evidence/
+sessions/
+transcripts/
+*.log
+*.jsonl
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz

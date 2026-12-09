@@ -1,0 +1,98 @@
+[
+  {
+    "Path": "founder-skill\\LICENSE",
+    "SHA256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c"
+  },
+  {
+    "Path": "founder-skill\\README.md",
+    "SHA256": "52a5abcad4e487988b2aa8633b4931c5d213f2eb921c9c732c12f239a8077233"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-board\\lenses.md",
+    "SHA256": "75f2a0d0dc55675e6611940f511bb5e58244f2eefcdfac52ee4d1f42c668d096"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-board\\SKILL.md",
+    "SHA256": "d42a085b71a6b24370cd00e70af95e05be125cc572c4ab8e00942c7cedf6a2a3"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-brand\\SKILL.md",
+    "SHA256": "8330e351d1099a50b39d29b261480178f43ebca907e4c67c2340c2dd99169032"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-cfo\\example.json",
+    "SHA256": "e0a44bdec2dde6c7929a7540f012bfa5e07d4b3357787ef9a33aa2d9cfcafc96"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-cfo\\SKILL.md",
+    "SHA256": "ccfa43ed0d58f58a31ca7117cc19b78b07d9f94c0906ca4c73f7cbf98649948d"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-cfo\\unit_economics.py",
+    "SHA256": "d8a09d8db52d1103bf47c26a32b50d02067f0df4cf2af1e56ab953eb6d7931a3"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-competitors\\SKILL.md",
+    "SHA256": "c341c8b2583d0d52ebc306221afd8f3799cef412c36e153eb198434386162590"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-consumer\\customer.example.json",
+    "SHA256": "b99cd47234629536d5ca12cc0be2c2b2df8094d1a706930e0f8ebf501bcf5963"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-consumer\\panel.py",
+    "SHA256": "9c8df46254c4cc3f3a41dc093ab482d9d44352675c1df5be3742a71f8f795a16"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-consumer\\pitch.example.md",
+    "SHA256": "5f3d4c3723843485c257abc27d3daba2f6bb4562379f5a0f5134daa1121739fc"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-consumer\\SKILL.md",
+    "SHA256": "6473b659d2174a36f567e5af65bbb74dfd33b6ecfa9ca21700595404eec69f7e"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-launch\\SKILL.md",
+    "SHA256": "fa9ed5387f6f77b6754ffb6137f3684d8bfb870f893e157d136ae799fa0cd79c"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-marketing\\SKILL.md",
+    "SHA256": "2a303c8991586c26d3c7ff0e622f5a17f65195c2ed60955235563db71211e16e"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-offer\\SKILL.md",
+    "SHA256": "66f928daba520ce7b0531680f2236d2252e9792c7a6511f8d0c44b1a3f1a2c95"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-ops\\SKILL.md",
+    "SHA256": "8b8d8faf0263a7a9dd1595c4d5cf951bb0ef59c22682cdd0957eb160c9ae42b2"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-plan\\compile.py",
+    "SHA256": "0018ec1dbcecd3e7e4bca1aa245a592b3208fe9743b7c064a2644d120b161290"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-plan\\SKILL.md",
+    "SHA256": "e886313302f0729922385c9add529fe5e0055006f14e75529b94aeceea819399"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-pricing\\SKILL.md",
+    "SHA256": "04e32e263517d29498d64525760d109b9ddf506b49ea47f65d2346edd9adbc3f"
+  },
+  {
+    "Path": "founder-skill\\skills\\founder-pricing\\van_westendorp.py",
+    "SHA256": "b8deddd5bd55ed20fb446f2db8fdadff255aa01824ef56569bc8e245376b695d"
+  },
+  {
+    "Path": "founder-validation-upgrade\\README.md",
+    "SHA256": "361bef01711cc0bb8b94b7111b29a1d4d88bcce326c909e5ab1548086c6f1075"
+  },
+  {
+    "Path": "founder-validation-upgrade\\skills\\founder-validation\\SKILL.md",
+    "SHA256": "90c37f33350d4d7f96b3cd3b0768d5887a0e2d26b54c41059bc0e12e5a3aec4a"
+  },
+  {
+    "Path": "founder-validation-upgrade\\skills\\founder-validation\\validate.py",
+    "SHA256": "cb89c0e2a25d7b3e42a483b13cf382cd0e5310414f21a1ca12ef12eb439c0816"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "business": "Studio Slot (synthetic)",
+  "target": "Musicians rehearsing in small groups",
+  "where": "Fictional neighborhood",
+  "age": [
+    20,
+    55
+  ],
+  "segments": [
+    {
+      "name": "Weekend group",
+      "share": 0.6,
+      "income": [
+        25000,
+        65000
+      ]
+    },
+    {
+      "name": "Regular performer",
+      "share": 0.4,
+      "income": [
+        40000,
+        90000
+      ]
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Plans ahead",
+      "share": 0.65,
+      "how": "Books a room one week ahead."
+    },
+    {
+      "name": "Flexible",
+      "share": 0.35,
+      "how": "Looks for a spare room after work."
+    }
+  ],
+  "objections": [
+    "The room may be too small.",
+    "A public transit connection is important."
+  ],
+  "habits": [
+    "Practices twice monthly.",
+    "Shares booking costs with the group."
+  ]
+}
