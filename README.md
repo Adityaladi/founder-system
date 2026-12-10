@@ -34,6 +34,30 @@ python -I -S -B runtime/integration/founder_run.py tool founder-cfo --reference-
 
 The command prints the fictional business’s margin, break-even point, first-year projection, and sensitivity to price, sales volume, and costs. It works offline with the Python standard library and needs no Codex session or API key. Try the [full Studio Slot walkthrough](examples/studio-slot/README.md) for the fictional panel and the expected blocked readiness check.
 
+## See commercial validation in action
+
+Run all five Studio Slot cases offline from the repository root. The demo replays the actual gate on a fixed fictional timeline for illustration.
+
+```sh
+python -I -S -B examples/studio-slot/commercial_demo.py
+```
+
+| Fictional case | Observed validation state | Commercial review |
+| --- | --- | --- |
+| A. Forecast only | `UNVALIDATED` | Blocked |
+| B. Exploratory evidence and a registered test | `HYPOTHESIS_SUPPORTED` | Blocked |
+| C. 3 of 20 groups paid, below the threshold | `PIVOT_OR_REJECT` | Blocked |
+| D. 5 of 20 paid, with financial review still to do | `DEMAND_VALIDATED` | Blocked |
+| E. Paid test, cost records, and review fixtures complete | `COMMERCIAL_REVIEW_READY` | Ready |
+
+```text
+E | COMMERCIAL_REVIEW_READY | gate: ready | forecast: Profitable | engineering: false
+  Paid test, cost records and review fixtures complete.
+  Next: Take the case to a human decision-maker.
+```
+
+All five forecasts are `Profitable`. Simulated buyer responses help frame questions and cannot establish paid demand. Even a qualifying paid test can leave costs, cash needs, and operating assumptions unresolved. Readiness means a human can review the case. Investment, building, deployment, and launch require separate authorization. The [commercial validation walkthrough](examples/studio-slot/README.md#commercial-validation-demo) explains the cases, the expired-review check, and how to view the raw JSON.
+
 ## Codex onboarding
 
 Codex CLI is the intended native integration for this pre-release. Claude Code and OpenCode integrations are unsupported and unverified in this release. The skills are included in the checkout for project-local discovery.
