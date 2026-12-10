@@ -8,10 +8,33 @@ Run from the repository root:
 python -I -S -B runtime/integration/founder_run.py tool founder-cfo --reference-root runtime -- examples/studio-slot/numbers.json
 python -I -S -B runtime/integration/founder_run.py tool founder-consumer --reference-root runtime -- --dir .founder-output/studio-slot init --customer examples/studio-slot/customer.json --pitch examples/studio-slot/pitch.md --n 20 --seed 7
 python -I -S -B runtime/integration/founder_run.py tool founder-consumer --reference-root runtime -- --dir .founder-output/studio-slot status
-python -I -S -B runtime/integration/founder_run.py gate --reference-root runtime --founder-dir examples/studio-slot --case-dir examples/studio-slot/validation
 ```
 
-The first command calculates unit economics. The seed fixes the 20 generated persona cards. Status starts with zero answers and writes no reports. Use a fresh output directory for each initialization. The gate returns exit code 1 and a blocked assessment because the example has no commercial validation case. The synthetic panel cannot supply that evidence.
+The first command calculates unit economics in USD. The seed fixes the 20 generated persona cards. Status starts with zero answers and writes no reports. Use a fresh output directory for each initialization. The panel generates synthetic scenarios for exploring objections.
+
+## Check commercial readiness with absolute paths
+
+Run one of these blocks from the checkout root. It enters `runtime/`, the same working directory used for Codex onboarding, and passes absolute paths to the gate. The gate rejects arguments with parent-directory components such as `../examples/studio-slot` even when supplied inside a quoted or absolute path. Use checkout paths without symlink or junction ancestors.
+
+PowerShell
+
+```powershell
+cd runtime
+$founderDir = Join-Path (Split-Path -Parent (Get-Location).Path) 'examples/studio-slot'
+$caseDir = Join-Path $founderDir 'validation'
+python -I -S -B integration/founder_run.py gate --reference-root . --founder-dir "$founderDir" --case-dir "$caseDir"
+```
+
+Bash
+
+```bash
+cd runtime
+founder_dir="$(dirname "$(pwd)")/examples/studio-slot"
+case_dir="$founder_dir/validation"
+python -I -S -B integration/founder_run.py gate --reference-root . --founder-dir "$founder_dir" --case-dir "$case_dir"
+```
+
+Expect exit code **1** and JSON with `UNVALIDATED`, `Missing scope.json`, and both `commercial_review_ready` and `engineering_authorized` set to `false`. The fictional project has no validation case. A `Profitable` legacy forecast can appear in the same report. The calculator supports the USD sample, and the integrated gate supports INR only when a scoped case exists. Use the separate five-case demo below to see a fictional case reach readiness.
 
 ## Commercial validation demo
 
