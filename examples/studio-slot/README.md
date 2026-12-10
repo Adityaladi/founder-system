@@ -12,3 +12,27 @@ python -I -S -B runtime/integration/founder_run.py gate --reference-root runtime
 ```
 
 The first command calculates unit economics. The seed fixes the 20 generated persona cards. Status starts with zero answers and writes no reports. Use a fresh output directory for each initialization. The gate returns exit code 1 and a blocked assessment because the example has no commercial validation case. The synthetic panel cannot supply that evidence.
+
+## Commercial validation demo
+
+Run all five cases from the repository root with Python 3.11. The demo uses only the Python standard library and the bundled runtime.
+
+```sh
+python -I -S -B examples/studio-slot/commercial_demo.py
+```
+
+The cases share the same rehearsal-room offer, costs, capacity, and sales forecast. The integrated gate in this release accepts INR. The demo therefore scales the sample’s monetary inputs by a fixed illustrative factor of 80, giving a price of INR 2,240 per room-hour. The original USD calculator example above still uses $28. The factor is a fixture choice and carries no exchange-rate claim.
+
+The fictional paid test required at least 20 eligible groups, four paid bookings, and a 20% booking rate. Case B shows what exploratory evidence and a test plan can establish before bookings exist. Case C records three of 20 paid bookings (15%), which falls short. Case D records five of 20 (25%) and clears the registered thresholds. It still lacks the scoped cost and downside analysis. Case E adds those records, the critical operating assumptions, and fictional reviews bound to the evidence and the exact forecast file.
+
+All customers, payments, evidence records, and reviewer roles in the demo are invented. The fixture fields that describe paid activity and review acknowledgments exercise the same checks as a live case. Their contents establish no commercial evidence for an actual business. The demo evaluates December 9, 2026 through the integrated gate’s Python test-clock API. The production `gate` CLI above always uses the current system date.
+
+The negative control replays case E on January 2, 2027, 31 days after the fictional review. The evidence-level state still reads `COMMERCIAL_REVIEW_READY`, and the integrated gate blocks readiness with `stale gate review`. Engineering authorization stays false in every result. The demo displays readiness for review only. Decisions to invest, build, deploy, or launch need separate approval.
+
+To inspect the original gate report objects for all six evaluations, run the same demo with `--json`.
+
+```sh
+python -I -S -B examples/studio-slot/commercial_demo.py --json
+```
+
+The JSON includes a fictional-fixture notice and the unchanged report objects under `reports`. The legacy report may prefix monetary details with a dollar sign even for the INR fixture. The forecast verdict is still the report’s original verdict. The demo builds cases in a disposable system temporary directory, removes them at exit, and prints results to stdout.

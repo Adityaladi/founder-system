@@ -1,6 +1,6 @@
 # Verification
 
-The original publication checks used a fresh export from the local Git review index. Independent review reproduced the example and blocked gate behavior, verified all 84 files and confirmed the runtime bytes survived staging. The manifest pins 44 runtime files and 39 additional files and omits its own digest.
+The original publication checks used a fresh export from the local Git review index. Independent review reproduced the example and blocked gate behavior, verified all 84 files and confirmed the runtime bytes survived staging. The original manifest pinned 44 runtime files and 39 additional files and omitted its own digest.
 
 ## Hosted GitHub Actions results
 
@@ -38,6 +38,12 @@ To confirm which original manifest the CFO adapter resolves, run this from `runt
 ```sh
 python -I -S -B integration/founder_run.py verify founder-cfo --reference-root .
 ```
+
+## Studio Slot commercial validation demo
+
+The [walkthrough](../examples/studio-slot/README.md#commercial-validation-demo) exercises the five validation states through the actual integrated gate with disposable fictional evidence. The demo reuses a single forecast across all cases and verifies no real customers, payments, or reviewers. A fixed evaluation date makes the reports reproducible. An additional replay advances only the evaluation date to show that review expiry blocks the integrated gate even when the evidence-level state remains `COMMERCIAL_REVIEW_READY`. Every report has `engineering_authorized: false`.
+
+From the repository root, run `python -I -S -B examples/studio-slot/commercial_demo.py` or append `--json` to inspect the gate reports. This demonstration is separate from the 157-test public regression suite. The production gate CLI uses the current date. The offline demo covers report behavior on labeled fixtures and makes no claim about genuine evidence, live commercial readiness, or native model execution.
 
 ## Codex discovery and execution
 
