@@ -33,10 +33,11 @@ python -B tests/run_tests.py
 
 The [Studio Slot commands](../examples/studio-slot/README.md) exercised CFO calculation, consumer panel initialization and status, and the expected blocked commercial gate with exit code 1.
 
-To confirm which original manifest the CFO adapter resolves, run this from `runtime/`.
+To confirm which original manifests the CFO and validation adapters resolve, run these commands from `runtime/`.
 
 ```sh
 python -I -S -B integration/founder_run.py verify founder-cfo --reference-root .
+python -I -S -B integration/founder_run.py verify founder-validation --reference-root .
 ```
 
 ## Studio Slot commercial validation demo
@@ -51,7 +52,13 @@ Codex is the intended native integration. Claude Code and OpenCode integrations 
 
 - **G-RC3 offline verification.** Isolated preflight verified the pinned policy and twelve project-local identities. The adapter suite exercised inventory, manifest fidelity and lazy loading, and the CFO verification command resolved the original manifest.
 - **Historical G-RC1 native discovery.** The V0.2-G native acceptance report records that Codex metadata discovery found all twelve project-local identities. The G-RC3 publication suite did not rerun the opt-in native discovery test.
-- **G-RC3 native model execution.** Native model routing, tool approvals and successful native workflows remain unverified for the public snapshot. The historical unattended run had failed shell approvals. Its controlled interactive pilot depended on user-reported outcomes, with no successful interactive traces available for independent verification.
+- **Historical G-RC3 sessions.** The historical unattended run had failed shell approvals. The historical interactive pilot relied on user-reported outcomes. Independently verified successful traces were unavailable.
+
+### U3 controlled Windows Codex trial
+
+The user reported that the trial verified both pinned skill manifests and ran `founder-cfo` and `founder-validation`. The CFO calculator returned **$14,448** in fictional first-year operating profit. The initial gate command was rejected because its path arguments contained parent-directory components. Retrying with absolute paths evaluated the incomplete case and returned `UNVALIDATED` with `Missing scope.json`, `commercial_review_ready: false`, and `engineering_authorized: false`. The user reported no manual approvals or intervention. [Absolute-path example](../examples/studio-slot/README.md#check-commercial-readiness-with-absolute-paths)
+
+Post-session offline checks confirmed **44 runtime hashes**, **40 additional publication hashes**, and **12 packaged skill identities**. The native observations are user-reported. Independent inspection of U3 session traces, native discovery of all twelve skills, execution beyond the two reported skills, token usage, and elapsed time remain unverified.
 
 ## Historical tests excluded from the public suite
 

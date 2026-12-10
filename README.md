@@ -6,33 +6,19 @@ Research business ideas, challenge assumptions, model the economics, and identif
 
 [![Offline regression](https://github.com/Adityaladi/founder-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Adityaladi/founder-system/actions/workflows/ci.yml)
 
-- Size up competitors, sharpen your offer, and find pricing questions worth testing.
-- Work out what each sale contributes, how much you need to sell to break even, and how lower sales or higher costs change the plan.
-- Plan a small real-world test and see what evidence is still missing before a commercial decision.
+[Try the offline calculator](#quick-start) · [Explore five validation outcomes](#see-commercial-validation-in-action) · [Use Founder System in Codex](#codex-onboarding)
 
-## From assumptions to evidence
-
-A simulated customer can suggest an objection to investigate. A profit projection tells you what happens if your price, costs, and sales assumptions hold. Actual interviews, cost quotes, and completed paid tests provide different kinds of evidence. An interview can help explain a customer’s problem. A recorded paid test can show whether eligible customers actually paid at the tested price.
-
-`founder-validation` helps you define what a paid test should prove and check the recorded results, financial assumptions, and independent human reviews. It shows what is missing and whether the case is ready for commercial review. Readiness means a human can review the case and decide what happens next. Spending, building, and launching require separate authorization.
-
-## Example workflow
-
-[Studio Slot](examples/studio-slot/README.md) is a fictional rehearsal-room rental at $28 per hour.
-
-1. **Frame the offer.** Identify competing rehearsal spaces and questions to ask musicians about room size, transit, and availability. The bundled panel generates 20 fictional buyer scenarios to help refine those questions.
-2. **Model the economics.** With the sample inputs, Studio Slot needs to book two room-hours per day to break even. Use that target to ask what occupancy seems realistic and what a paid booking test should measure.
-3. **Review the evidence.** The sample projects a first-year operating profit of $14,448. Its commercial readiness check returns `UNVALIDATED` because there is no evidence case. Actual paid bookings and cost quotes would give a founder evidence to submit for independent review.
+Clone the [GitHub repository](https://github.com/Adityaladi/founder-system), keep the folder layout intact, and open a terminal in the checkout root, where this README lives. Use trusted Python 3.11 available as `python`. The two offline examples need only the Python standard library.
 
 ## Quick start
 
-Clone the repository and open a terminal in its root folder. With trusted Python 3.11 available as `python`, run the sample.
+How many bookings would a $28-per-hour rehearsal room need to cover its costs? Run the Studio Slot calculator from the checkout root.
 
 ```sh
 python -I -S -B runtime/integration/founder_run.py tool founder-cfo --reference-root runtime -- examples/studio-slot/numbers.json
 ```
 
-The command prints the fictional business’s margin, break-even point, first-year projection, and sensitivity to price, sales volume, and costs. It works offline with the Python standard library and needs no Codex session or API key. Try the [full Studio Slot walkthrough](examples/studio-slot/README.md) for the fictional panel and the expected blocked readiness check.
+With the fictional inputs, Studio Slot breaks even at **two booked room-hours per day** and projects **$14,448 in first-year operating profit**. The report also shows how price, volume, and cost changes affect the forecast. [Studio Slot walkthrough](examples/studio-slot/README.md)
 
 ## See commercial validation in action
 
@@ -56,23 +42,30 @@ E | COMMERCIAL_REVIEW_READY | gate: ready | forecast: Profitable | engineering: 
   Next: Take the case to a human decision-maker.
 ```
 
-All five forecasts are `Profitable`. Simulated buyer responses help frame questions and cannot establish paid demand. Even a qualifying paid test can leave costs, cash needs, and operating assumptions unresolved. Readiness means a human can review the case. Investment, building, deployment, and launch require separate authorization. The [commercial validation walkthrough](examples/studio-slot/README.md#commercial-validation-demo) explains the cases, the expired-review check, and how to view the raw JSON.
+All five forecasts are `Profitable`. Simulated buyer responses help frame questions. Recorded paid results, costs, and independent human reviews help determine commercial review readiness. Even a qualifying paid test can leave costs, cash needs, and operating assumptions unresolved. Readiness means a human can review the case. Investment, building, deployment, and launch require separate authorization. The offline calculator uses the USD example. The integrated commercial gate supports INR only, so the five-case demo uses fictional INR inputs. [Commercial validation walkthrough and raw JSON](examples/studio-slot/README.md#commercial-validation-demo)
 
 ## Codex onboarding
 
-Codex CLI is the intended native integration for this pre-release. Claude Code and OpenCode integrations are unsupported and unverified in this release. The skills are included in the checkout for project-local discovery.
+Codex CLI is the intended native integration. Use it in a session approved for this project. The skills are already in the checkout. [Install and sign in to Codex CLI](https://learn.chatgpt.com/docs/codex/cli#get-started-with-codex-cli)
 
-1. Keep the checkout layout intact. From the repository root, change to `runtime/` and run the offline preflight.
+1. From the checkout root, enter `runtime/` and run the required offline preflight.
 
    ```sh
    cd runtime
    python -I -S -B integration/founder_run.py preflight --reference-root .
    ```
 
-2. After preflight passes, start Codex CLI with `runtime/` as the working directory in an approved native session. This puts the [project instructions](runtime/AGENTS.md) and [local skills](runtime/.agents/skills/) in scope.
-3. Use `/skills` to find the project’s `founder-cfo` entry. Select the one from `runtime/.agents/skills/` if you have a same-named skill elsewhere. A first prompt could be “`$founder-cfo` Use `../examples/studio-slot/numbers.json` and explain what has to be true for this business to break even.”
+2. After preflight passes, stay in `runtime/` and start a read-only Codex session with on-request approval. This puts the [project instructions](runtime/AGENTS.md) and [local skills](runtime/.agents/skills/) in scope.
 
-Preflight checks the twelve packaged skill identities and their pinned resources offline. Native discovery and end-to-end execution remain unverified for this pre-release. [Codex skill discovery and invocation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Verification record](docs/VERIFICATION.md#codex-discovery-and-execution)
+   ```sh
+   codex --sandbox read-only --ask-for-approval on-request
+   ```
+
+3. In Codex, use `/skills` to find `founder-cfo`. In the `$` skill picker, select the entry from this checkout’s `runtime/.agents/skills/` if more than one appears. Send this prompt with that skill selected.
+
+   > $founder-cfo Run the packaged calculator on `../examples/studio-slot/numbers.json`. Explain the break-even point and projected first-year operating profit in chat. Leave the files untouched.
+
+Preflight checks all twelve packaged identities offline. A controlled Windows Codex trial reported success with CFO and validation. Independent verification of the trial traces and native discovery of all twelve skills are still pending. Claude Code and OpenCode are unsupported and unverified. [Ready-to-use founder prompts and troubleshooting](docs/CODEX_ONBOARDING.md) · [Verification record](docs/VERIFICATION.md#codex-discovery-and-execution)
 
 ## Skill catalogue
 
