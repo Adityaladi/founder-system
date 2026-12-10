@@ -2,7 +2,16 @@
 
 The original publication checks used a fresh export from the local Git review index. Independent review reproduced the example and blocked gate behavior, verified all 84 files and confirmed the runtime bytes survived staging. The manifest pins 44 runtime files and 39 additional files and omits its own digest.
 
-## Public regression results
+## Hosted GitHub Actions results
+
+The December 9, 2026 (UTC) workflow run tested commit `9dd6c06`, which the `v0.2-g-rc3` tag points to. Both jobs verified all 44 pinned runtime SHA-256 hashes and passed offline preflight for all twelve project-local skill identities. [GitHub Actions run](https://github.com/Adityaladi/founder-system/actions/runs/48392327212)
+
+| Environment | Passed | Skipped | Failed | Skip reason |
+| --- | ---: | ---: | ---: | --- |
+| [Windows Server 2022, Python 3.11.7](https://github.com/Adityaladi/founder-system/actions/runs/48392327212/job/148619299512) | 157 | 0 | 0 | |
+| [Ubuntu 24.04, Python 3.11.7](https://github.com/Adityaladi/founder-system/actions/runs/48392327212/job/148619298962) | 156 | 1 | 0 | The junction check requires Windows |
+
+## Historical publication review
 
 | Environment | Passed | Skipped | Failed | Skip reason |
 | --- | ---: | ---: | ---: | --- |
@@ -10,9 +19,11 @@ The original publication checks used a fresh export from the local Git review in
 | Linux, Python 3.13.5, independent review | 156 | 1 | 0 | The Windows junction check requires Windows |
 | Combined test coverage | 157 | 0 | 0 | Both symlink checks ran on Linux, and the junction check ran on Windows |
 
-The Windows run passed 14 panel checks, 29 legacy tool and pipeline checks, 46 of 47 validation checks and 66 of 67 integration checks. The GitHub Actions definition targets Windows and Linux on Python 3.11. The independent Linux result was obtained on Python 3.13.5. Hosted CI and Linux Python 3.11 execution remain unverified.
+The Windows run passed 14 panel checks, 29 legacy tool and pipeline checks, 46 of 47 validation checks and 66 of 67 integration checks.
 
-Run the public checks from the repository root:
+## Reproduce the offline checks
+
+Run the public checks from the repository root with trusted Python 3.11.
 
 ```sh
 python -B tests/verify_publication.py --snapshot
@@ -22,7 +33,15 @@ python -B tests/run_tests.py
 
 The [Studio Slot commands](../examples/studio-slot/README.md) exercised CFO calculation, consumer panel initialization and status, and the expected blocked commercial gate with exit code 1.
 
+To confirm which original manifest the CFO adapter resolves, run this from `runtime/`.
+
+```sh
+python -I -S -B integration/founder_run.py verify founder-cfo --reference-root .
+```
+
 ## Codex discovery and execution
+
+Codex is the intended native integration. Claude Code and OpenCode integrations are unsupported and unverified in this release.
 
 - **G-RC3 offline verification.** Isolated preflight verified the pinned policy and twelve project-local identities. The adapter suite exercised inventory, manifest fidelity and lazy loading, and the CFO verification command resolved the original manifest.
 - **Historical G-RC1 native discovery.** The V0.2-G native acceptance report records that Codex metadata discovery found all twelve project-local identities. The G-RC3 publication suite did not rerun the opt-in native discovery test.

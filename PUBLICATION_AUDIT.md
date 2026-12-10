@@ -1,6 +1,6 @@
 # Publication audit
 
-**Publication candidate staged. Independent inventory and regression review complete. The scoped MIT grant is recorded below.**
+**The original publication review covered the staged candidate. The scoped MIT grant is recorded below.**
 
 ## Runtime provenance
 
@@ -39,6 +39,6 @@ No specific separately owned contribution requiring an additional distribution g
 
 ## Verification and remaining review
 
-See the [verification record](docs/VERIFICATION.md) for executed checks, skips and unverified environments. The staged candidate uses a separate local review index because the destination's Git metadata is read-only for this task. No commit, push, remote repository or activation is part of this snapshot.
+The original publication review staged the candidate in a separate local review index because the destination's Git metadata was read-only. That review took place before publication and skill activation was outside its scope.
 
-Independent review accounted for the full inventory and all 19 historical test exclusions. Combined Windows and Linux evidence covers all 157 public tests. Hosted CI, native model execution and V0.3 live integration remain unverified.
+Independent review accounted for the full inventory and all 19 historical test exclusions. The historical Windows and Linux results together cover all 157 public tests. After that review, the hosted Windows and Ubuntu jobs passed for the commit tagged `v0.2-g-rc3`. Native model execution and V0.3 live integration remain unverified. [Hosted run](https://github.com/Adityaladi/founder-system/actions/runs/48392327212) · [Verification record](docs/VERIFICATION.md)
