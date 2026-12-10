@@ -12,4 +12,4 @@ The project-local adapters, integrated runner, path and integrity checks, commer
 
 The upstream board lenses summarize Alex Hormozi's *$100M Offers*, Peter Thiel and Blake Masters' *Zero to One*, and Walter Isaacson's *Steve Jobs*. Attribution is in the [original lens notes](runtime/founder-skill/skills/founder-board/lenses.md). The project has no affiliation with the authors.
 
-The runtime and regression suite use the Python standard library. GitHub-hosted CI references two actions by commit. Their implementations are fetched by the runner. [actions/checkout](https://github.com/actions/checkout/tree/11bd71901bbe5b1630ceea73d27597364c9af683) · [actions/setup-python](https://github.com/actions/setup-python/tree/a26af69be951a213d495a4c3e4e4022e16d87065)
+The runtime and regression suite use the Python standard library. GitHub-hosted CI references two actions by commit. Their implementations are fetched by the runner. [actions/checkout v7.0.1](https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1) · [actions/setup-python v5.6.0](https://github.com/actions/setup-python/tree/a26af69be951a213d495a4c3e4e4022e16d87065)

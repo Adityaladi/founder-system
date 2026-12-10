@@ -2,7 +2,7 @@
 
 ## v0.2-g-rc3
 
-The proposed first public snapshot retains the accepted G-RC3 runtime.
+The first public pre-release retains the accepted G-RC3 runtime. [Release notes](docs/RELEASE_NOTES.md)
 
 - Preserve the G-RC2 status command and its direct and guarded regression coverage.
 - Tighten consumer panel numeric validation, including exact whole-number purchase counts and finite, ordered pricing thresholds.

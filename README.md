@@ -1,86 +1,82 @@
 # Founder System
 
-**A founder’s toolkit for testing an idea, modeling the business, and reviewing the evidence before making a commercial decision.**
+**Know what is worth building.**
 
-*G-RC3 · Inactive release candidate · Local Python tools*
+Research business ideas, challenge assumptions, model the economics, and identify what you need to learn from real customers before investing.
 
-[Quick start](#quick-start) · [Codex onboarding](#codex-onboarding) · [Example workflow](#example-workflow) · [Skill catalogue](#skill-catalogue) · [Verification](#verification-and-limits)
+[![Offline regression](https://github.com/Adityaladi/founder-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Adityaladi/founder-system/actions/workflows/ci.yml)
 
-Founder System brings together three views of the same business idea.
+- Size up competitors, sharpen your offer, and find pricing questions worth testing.
+- Work out what each sale contributes, how much you need to sell to break even, and how lower sales or higher costs change the plan.
+- Plan a small real-world test and see what evidence is still missing before a commercial decision.
 
-- **Customer and market hypotheses.** Explore competitors, offers and pricing, and use a seeded synthetic panel to surface objections worth investigating.
-- **Unit economics.** Put price, costs, volume and capacity into a repeatable calculation. See how assumptions affect margin, break-even and cash requirements.
-- **Commercial evidence.** Review evidence and independent attestations through a separate gate. Profitability and synthetic demand remain distinct from commercial readiness. A ready result carries no engineering, spending or release authority.
+## From assumptions to evidence
 
-## Quick start
+A simulated customer can suggest an objection to investigate. A profit projection tells you what happens if your price, costs, and sales assumptions hold. Actual interviews, cost quotes, and completed paid tests provide different kinds of evidence. An interview can help explain a customer’s problem. A recorded paid test can show whether eligible customers actually paid at the tested price.
 
-Use trusted Python 3.11 from the repository root. These offline commands work in PowerShell and Linux shells and require only the Python standard library.
-
-```sh
-python -B tests/verify_publication.py --snapshot
-python -I -S -B runtime/integration/founder_run.py preflight --reference-root runtime
-python -I -S -B runtime/integration/founder_run.py tool founder-cfo --reference-root runtime -- examples/studio-slot/numbers.json
-```
-
-The last command calculates the economics of a fictional rehearsal-room rental. Continue with the [Studio Slot example](examples/studio-slot/README.md) or run the [offline test suite](docs/VERIFICATION.md).
-
-## Codex onboarding
-
-The adapters are in [`runtime/.agents/skills/`](runtime/.agents/skills) alongside [`runtime/AGENTS.md`](runtime/AGENTS.md). Codex looks for repository skills from its working directory up toward the repository root. For an approved native session, use `runtime/` as the working directory so the project-local adapters and runtime instructions are in scope. Keep the packaged layout together. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
-
-Before opening a native session, run the following from `runtime/`:
-
-```sh
-python -I -S -B integration/founder_run.py preflight --reference-root .
-python -I -S -B integration/founder_run.py verify founder-cfo --reference-root .
-```
-
-Preflight checks the pinned policy and all twelve identities. The second command returns the original CFO manifest. Its directory is the base for relative resources. In an approved Codex CLI session, use `/skills` to check the list and confirm that the selected adapter is from this project's `runtime/.agents/skills/` before invoking it, for example with `$founder-cfo`. Let the adapter verify and load the invoked manifest, and route supported Python tools through the isolated runner. [Codex skill invocation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)
-
-**What was verified.** G-RC3’s offline preflight verified all twelve project-local identities and their pinned resources. Historical G-RC1 evidence separately records successful native Codex metadata discovery of all twelve identities. Native discovery was not rerun on the public G-RC3 snapshot, and native model execution on G-RC3 remains unverified. [Verification record](docs/VERIFICATION.md#codex-discovery-and-execution)
+`founder-validation` helps you define what a paid test should prove and check the recorded results, financial assumptions, and independent human reviews. It shows what is missing and whether the case is ready for commercial review. Readiness means a human can review the case and decide what happens next. Spending, building, and launching require separate authorization.
 
 ## Example workflow
 
-[Studio Slot](examples/studio-slot/README.md) is a fictional business offering hourly rehearsal-room rentals.
+[Studio Slot](examples/studio-slot/README.md) is a fictional rehearsal-room rental at $28 per hour.
 
-| Step | What a founder does | Result |
-| --- | --- | --- |
-| Frame the offer | Read the [pitch](examples/studio-slot/pitch.md) and [customer assumptions](examples/studio-slot/customer.json). Identify which assumptions are worth testing with musicians. | A starting hypothesis for customer research |
-| Explore objections | Initialize and inspect the seeded `founder-consumer` panel. The documented run creates 20 synthetic buyer scenarios and starts with zero answers. | Fictional scenarios for refining interviews |
-| Model the economics | Run `founder-cfo` on the [invented costs and volume](examples/studio-slot/numbers.json). Use the inputs to discuss what the business would need to cover its costs. | An assumption-driven unit economics model |
-| Review readiness | Run the commercial gate on the example. It returns exit code 1 because the commercial evidence case is absent. | A blocked assessment that identifies missing evidence |
+1. **Frame the offer.** Identify competing rehearsal spaces and questions to ask musicians about room size, transit, and availability. The bundled panel generates 20 fictional buyer scenarios to help refine those questions.
+2. **Model the economics.** With the sample inputs, Studio Slot needs to book two room-hours per day to break even. Use that target to ask what occupancy seems realistic and what a paid booking test should measure.
+3. **Review the evidence.** The sample projects a first-year operating profit of $14,448. Its commercial readiness check returns `UNVALIDATED` because there is no evidence case. Actual paid bookings and cost quotes would give a founder evidence to submit for independent review.
 
-## Upstream and Founder System
+## Quick start
 
-| Layer | What it contains |
-| --- | --- |
-| Original Founder Skill | Jake Schincariol’s eleven business-planning skills and their original framework material, examples and Python tools. [Upstream project](https://github.com/Jakeschincariol/founder-skill) |
-| Founder System | Project-local Codex adapters, hash-pinned dispatch and preflight, the `founder-validation` extension and commercial gate, plus G-RC3 consumer panel hardening and portable offline verification. |
-| Research | V0.3-F, documented separately as [inactive offline research](research/v0.3-f/README.md). |
+Clone the repository and open a terminal in its root folder. With trusted Python 3.11 available as `python`, run the sample.
 
-Jake Schincariol’s original Founder Skill remains MIT-licensed. Aditya Shailesh Ladi licenses the Founder System contributions he has rights to license under MIT. The [root license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and [rightsholder declaration](PUBLICATION_AUDIT.md#licensing) record the scope and attribution.
+```sh
+python -I -S -B runtime/integration/founder_run.py tool founder-cfo --reference-root runtime -- examples/studio-slot/numbers.json
+```
+
+The command prints the fictional business’s margin, break-even point, first-year projection, and sensitivity to price, sales volume, and costs. It works offline with the Python standard library and needs no Codex session or API key. Try the [full Studio Slot walkthrough](examples/studio-slot/README.md) for the fictional panel and the expected blocked readiness check.
+
+## Codex onboarding
+
+Codex CLI is the intended native integration for this pre-release. Claude Code and OpenCode integrations are unsupported and unverified in this release. The skills are included in the checkout for project-local discovery.
+
+1. Keep the checkout layout intact. From the repository root, change to `runtime/` and run the offline preflight.
+
+   ```sh
+   cd runtime
+   python -I -S -B integration/founder_run.py preflight --reference-root .
+   ```
+
+2. After preflight passes, start Codex CLI with `runtime/` as the working directory in an approved native session. This puts the [project instructions](runtime/AGENTS.md) and [local skills](runtime/.agents/skills/) in scope.
+3. Use `/skills` to find the project’s `founder-cfo` entry. Select the one from `runtime/.agents/skills/` if you have a same-named skill elsewhere. A first prompt could be “`$founder-cfo` Use `../examples/studio-slot/numbers.json` and explain what has to be true for this business to break even.”
+
+Preflight checks the twelve packaged skill identities and their pinned resources offline. Native discovery and end-to-end execution remain unverified for this pre-release. [Codex skill discovery and invocation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Verification record](docs/VERIFICATION.md#codex-discovery-and-execution)
 
 ## Skill catalogue
 
-| Skill | Purpose |
+| Skill | What it helps you do |
 | --- | --- |
-| `founder-board` | Evaluate the idea through three attributed business lenses |
-| `founder-competitors` | Map competitors and substitutes |
-| `founder-consumer` | Create and tally a seeded synthetic buyer panel |
-| `founder-pricing` | Summarize price sensitivity with Van Westendorp thresholds |
-| `founder-offer` | Develop the offer and its terms |
-| `founder-cfo` | Calculate margins, break-even and runway assumptions |
-| `founder-marketing` | Plan channels, messaging and acquisition |
-| `founder-brand` | Draft positioning, voice and identity direction |
-| `founder-ops` | Plan operations, capacity and dependencies |
-| `founder-launch` | Sequence launch activities |
-| `founder-plan` | Compile findings and surface unresolved assumptions |
-| `founder-validation` | Assess a bounded commercial case from evidence and review |
+| `founder-board` | Challenge the idea through three business frameworks and surface the biggest risks |
+| `founder-competitors` | Research competitors, substitutes, and their pricing |
+| `founder-consumer` | Explore likely objections with fictional buyers |
+| `founder-pricing` | Estimate a price range to test from buyer price-sensitivity responses |
+| `founder-offer` | Shape the offer and its terms around customer objections |
+| `founder-cfo` | Calculate margins, break-even volume, and cash needs from your inputs |
+| `founder-marketing` | Plan messaging, channels, and a launch campaign |
+| `founder-brand` | Develop brand names, voice, and identity direction |
+| `founder-ops` | Plan staffing, suppliers, capacity, and operating routines |
+| `founder-launch` | Plan a small real-world test and sequence launch activities |
+| `founder-plan` | Compile a business plan and calculate a profitability verdict from its inputs |
+| `founder-validation` | Check the evidence, identify gaps, and assess whether the case is ready for human review |
 
-## Verification and limits
+## What Founder System adds
 
-All 44 runtime files match the accepted G-RC3 bytes. Windows Python 3.11.7 passed 155 tests with two symlink skips. Independent Linux Python 3.13.5 passed 156 tests with one Windows-specific skip. Together the two runs covered all 157 public tests. The hosted Python 3.11 CI matrix remains unverified. [Detailed results](docs/VERIFICATION.md)
+Founder System carries forward Jake Schincariol’s eleven Founder skills and adds `founder-validation`, project-local Codex adapters, and a runner that checks packaged instructions and tools before using them. It also tightens consumer-panel input checks and improves recovery from some report-writing failures. [Original Founder Skill](https://github.com/Jakeschincariol/founder-skill) · [Release notes](docs/RELEASE_NOTES.md)
 
-Use a trusted reference tree with exclusive access to case and output files during execution. Consumer panel reports are replaced atomically one file at a time, with rollback for a failed second replacement under the tested conditions. The pair retains an interruption window between replacements. [Execution and durability limits](docs/VERIFICATION.md#durability-and-execution-boundaries)
+## Verification, limits, and attribution
 
-[Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Publication audit](PUBLICATION_AUDIT.md)
+For the [v0.2-g-rc3 pre-release](https://github.com/Adityaladi/founder-system/releases/tag/v0.2-g-rc3), hosted Python 3.11.7 CI passed 157 tests on Windows and 156 on Ubuntu, with one Windows-only check skipped on Ubuntu. Both jobs verified all 44 pinned runtime files and passed offline preflight for all twelve project-local skills. [GitHub Actions run](https://github.com/Adityaladi/founder-system/actions/runs/48392327212) · [Detailed verification and limits](docs/VERIFICATION.md)
+
+Jake Schincariol’s original Founder Skill is MIT-licensed. Aditya Shailesh Ladi licenses the Founder System contributions he has rights to license under MIT. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Project documentation
+
+[Validation case format](runtime/founder-validation-upgrade/README.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Publication audit](PUBLICATION_AUDIT.md)
